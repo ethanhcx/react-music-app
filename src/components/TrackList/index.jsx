@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 
 // function formats time from milliseconds into minutes for the track time
 function formatTime(ms) {
-    if (typeof ms !== 'number') return '--:--'
     const totalSeconds = Math.round(ms / 1000)
     const minutes = Math.floor(totalSeconds / 60)
 
@@ -15,7 +14,7 @@ function formatTime(ms) {
 
 function TrackList({ album }) {
     const [songs, setSongs] = useState([])
-    const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(false)
     const [error, setError] = useState(null)
 
     useEffect(() => {
