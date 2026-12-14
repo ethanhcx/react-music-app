@@ -3,8 +3,9 @@ import { useEffect, useState } from "react";
 
 // function formats time from milliseconds into minutes for the track time
 function formatTime(ms) {
+    if (typeof ms !== 'number') return '--:--'
     const totalSeconds = Math.round(ms / 1000)
-    const minutes = Math.round(totalSeconds / 60)
+    const minutes = Math.floor(totalSeconds / 60)
 
     // padStart gives the song time two digits for the seconds, e.g. 3:05 instead of 3:5
     // String the number since padStart only works with strings
@@ -14,7 +15,7 @@ function formatTime(ms) {
 
 function TrackList({ album }) {
     const [songs, setSongs] = useState([])
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
 
     useEffect(() => {
@@ -31,12 +32,13 @@ function TrackList({ album }) {
                 let collectionId = album.itunesId
                 
                 if (!collectionId) {
-                    const term = encodeURIComponent(`Drake ${album.title}`) // stops the strong from being read as part of the URL structure
+                    const term = encodeURIComponent(`Drake ${album.title}`) // stops the string from being read as part of the URL structure
                     const searchResponse = await fetch(
                         `https://itunes.apple.com/search?term=${term}&entity=album&limit=1`)
+                    if (!searchResponse.ok) throw new Error(`Search failed (${searchResponse.status})`)
                     const searchData = await searchResponse.json()
 
-                    if (searchData.results.data.length === 0 ) {
+                    if (searchData.results.length === 0) {
                         throw new Error("Album not found on iTunes")
                     }
                     collectionId = searchData.results[0].collectionId
@@ -46,8 +48,9 @@ function TrackList({ album }) {
                 const response = await fetch(
                     `https://itunes.apple.com/lookup?id=${collectionId}&entity=song`)
 
+                if (!response.ok) throw new Error(`Lookup failed (${response.status})`)
                 const data = await response.json()
-                const tracks = data.result.filter((e) => e.wrapperType === 'track')
+                const tracks = data.results.filter((e) => e.wrapperType === 'track')
 
                 if (!ignore) {
                     setSongs(tracks)
@@ -66,14 +69,16 @@ function TrackList({ album }) {
         return () => {
             ignore = true
         }
-    }), [album.id, album.title, album.itunesId]
+    }, [album.id, album.title, album.itunesId])
 
     if (loading) return <p className="tracklist__status">Loading Songs...</p>
     if (error) return <p className="tracklist__status">Couldn't load songs: {error}</p>
 
+    if (songs.length === 0) return <p className="tracklist__status">No songs found for this album.</p>
+
     return (
         <section className="tracklist">
-            <h2>Tracklist</h2>
+            <h2>Tracklist: {songs.length} songs</h2>
             <ol className="tracklist__list">
                 {songs.map((song) => (
                     <li key={song.trackId} className="tracklist__item">

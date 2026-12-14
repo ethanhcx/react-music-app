@@ -28,7 +28,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage albums={albums} onToggleLike={toggleLike} />}/>
         <Route path="/archive" element={<ArchivePage albums={albums} onToggleLike={toggleLike}/>} />
-        <Route path="/archive/album" element={<AlbumPage album={albums} onToggleLike={toggleLike}/>} />
+        <Route path="/archive/album/:id" element={<AlbumPage albums={albums} onToggleLike={toggleLike}/>} />
       </Routes>
       <footer className="footer">
         <span>SIDE A — ARTIST ARCHIVE</span>

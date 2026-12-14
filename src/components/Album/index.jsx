@@ -1,19 +1,29 @@
-function Album() {
+import TrackList from "../TrackList";
+
+function Album({ album, onToggleLike }) {
   return (
+    <>
     <section className="album-single">
-      <img
-        className="album-single__cover"
-        src="https://thumb.wikimedia.org/wikipedia/en/thumb/a/ae/Drake_-_Take_Care_cover.jpg/250px-Drake_-_Take_Care_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
-        alt="Take Care album cover"
+      <img className="album-single__cover"
+      src={album.coverUrl}  
+      alt={`${album.title} album cover`}
       />
 
       <div className="album-single__details">
         <p className="eyebrow">Album</p>
-        <h1>Take Care</h1>
-        <p>Released 2011</p>
+        <h1>{album.title}</h1>
+        <p>Released: {album.releaseDate}</p>
+        <button 
+          className={`like-button${album.liked ? ' is-liked' : ''}`}
+          type="button"
+          onClick={() => onToggleLike(album.id)}
+        >{album.liked ? '♥ Liked' : '♡ Like'}</button>
       </div>
     </section>
-  );
+    
+    <TrackList album={album}/>
+    </>
+  )
 }
 
 export default Album;
