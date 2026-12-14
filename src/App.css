@@ -282,3 +282,28 @@ h2 {
     max-width: 320px;
   }
 }
+
+.tracklist {
+  margin-top: 2rem;
+}
+
+.tracklist__list {
+  padding-left: 1.5rem;
+}
+
+.tracklist__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tracklist__time {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracklist__status {
+  margin-top: 2rem;
+  opacity: 0.7;
+}
