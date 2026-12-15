@@ -12,14 +12,14 @@ function AlbumPage({ albums, onToggleLike }) {
     return (
       <section className='content'>
         <p>Album not found.</p>
-        <Link to="/archive">Back to the archive</Link>
+        <Link className="back-button" to="/archive">← Back to the archive</Link>
       </section>
     )
   }
 
   return (
     <section className='content'>
-      <Link to="/archive">← Back to the archive</Link>
+      <Link className="back-button" to="/archive">← Back to the archive</Link>
       <Album album={album} onToggleLike={onToggleLike}/>
     </section>
   )

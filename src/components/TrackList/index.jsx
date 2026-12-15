@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 
 // function formats time from milliseconds into minutes for the track time
@@ -81,7 +82,9 @@ function TrackList({ album }) {
             <ol className="tracklist__list">
                 {songs.map((song) => (
                     <li key={song.trackId} className="tracklist__item">
-                        <span className="tracklist__name">{song.trackName}</span>
+                        <Link className="song-name" to={`/archive/album/${album.id}/song/${song.trackId}`}>
+                            <span className="tracklist__name">{song.trackName}</span>
+                        </Link>
                         <span className="tracklist__time">{formatTime(song.trackTimeMillis)}</span>
                     </li>
                 ))}
