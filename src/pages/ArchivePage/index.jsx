@@ -1,12 +1,14 @@
 import AlbumList from "../../components/AlbumList";
+import { useAlbums } from "../../context/AlbumsContext";
 
-function ArchivePage({ albums, onToggleLike, title = "All Albums"}) {
+function ArchivePage({ title = "All Albums" }) {
+  const { albums } = useAlbums();
   return (
     <section className="content archive-page">
       <br />
       <p className="eyebrow">Music archive</p>
       <h1>The Archives</h1>
-      <AlbumList albums={albums} onToggleLike={onToggleLike} title={title}/>
+      <AlbumList albums={albums} title={title}/>
     </section>
   );
 }

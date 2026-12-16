@@ -282,3 +282,107 @@ h2 {
     max-width: 320px;
   }
 }
+
+.tracklist {
+  margin-top: 2rem;
+}
+
+.tracklist__list {
+  padding-left: 1.5rem;
+}
+
+.tracklist__item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tracklist__time {
+  opacity: 0.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracklist__status {
+  margin-top: 2rem;
+  opacity: 0.7;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  margin-top: 24px;
+  padding: 8px 16px;
+  border: 1px solid #d9d5cb;
+  border-radius: 999px;              /* pill shape */
+  color: #25231f;
+  background: transparent;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;             /* removes the link underline */
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  color: #f4f1ea;                    /* your page background colour, so the text turns light */
+  background: #a04f37;
+  border-color: #a04f37;
+}
+
+.song-name {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  margin: -0.25rem -0.5rem;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.song-name:hover,
+.song-name:focus-visible {
+  color: #f4f1ea;
+  background: #a04f37;
+  border-color: #a04f37;
+}
+
+.lyrics {
+  white-space: pre-line;   /* keeps the line breaks from the lyrics text */
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+.song-page audio {
+  margin: 12px 0 28px;
+}
+
+.artist__name {
+  font-size: 30px;
+  font-weight: 500;
+  font-family: "Playfair Display", serif;
+}
+
+/* nav links: no underline, rust red on hover */
+.wordmark a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wordmark a:hover span {
+  color: #a04f37;
+}
+
+/* shown when nothing is liked yet */
+.empty-state {
+  margin: 40px 0 60px;
+  color: #77736b;
+}
+
+.empty-state .back-button {
+  margin-top: 16px;
+}
