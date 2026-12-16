@@ -2,6 +2,8 @@
 
 A React music app built from the Intro to React exercise. It showcases Drake's albums. You can browse the full archive, open an album to see its tracklist, open a song to see its lyrics and play a 30-second preview, and like albums to collect them on their own page.
 
+**Live site:** [allondrake.onrender.com](https://allondrake.onrender.com)
+
 ## Run locally
 
 ```sh
