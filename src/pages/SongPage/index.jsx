@@ -11,7 +11,7 @@ function mainArtist(artist) {
   return artist.split(/,|&/)[0].trim();
 }
 
-function SongPage({ albums, onToggleLike }) {
+function SongPage() {
   const { id, songId } = useParams();
   const [song, setSong] = useState(null);
   const [lyrics, setLyrics] = useState("");

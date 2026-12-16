@@ -1,6 +1,6 @@
 import AlbumCard from '../AlbumCard';
 
-function AlbumList({ albums, onToggleLike, title=' Top Albums'}) {
+function AlbumList({ albums, title=' Top Albums'}) {
   return (
     <section className="music-section">
       <div className="section-heading">
@@ -11,7 +11,7 @@ function AlbumList({ albums, onToggleLike, title=' Top Albums'}) {
       </div>
       <ul className="album-grid">
         {albums.map((album) => (
-          <AlbumCard key={album.id} album={album} onToggleLike={onToggleLike} />
+          <AlbumCard key={album.id} album={album} />
         ))}
       </ul>
     </section>

@@ -1,6 +1,9 @@
 import TrackList from "../TrackList";
+import { useAlbums } from "../../context/AlbumsContext";
 
-function Album({ album, onToggleLike }) {
+function Album({ album }) {
+  const { toggleLike } = useAlbums();
+
   return (
     <>
     <section className="album-single">
@@ -16,7 +19,7 @@ function Album({ album, onToggleLike }) {
         <button 
           className={`like-button${album.liked ? ' is-liked' : ''}`}
           type="button"
-          onClick={() => onToggleLike(album.id)}
+          onClick={() => toggleLike(album.id)}
         >{album.liked ? '♥ Liked' : '♡ Like'}</button>
       </div>
     </section>
