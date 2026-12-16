@@ -350,3 +350,18 @@ h2 {
   background: #a04f37;
   border-color: #a04f37;
 }
+
+.lyrics {
+  white-space: pre-line;   /* keeps the line breaks from the lyrics text */
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+.song-page audio {
+  margin: 12px 0 28px;
+}
+
+.artist__name {
+  font-size: 30px;
+  font-weight: 500;
+}

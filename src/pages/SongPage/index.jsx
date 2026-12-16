@@ -90,7 +90,7 @@ function SongPage({ albums, onToggleLike }) {
         <div className="song-page">
           <p className="eyebrow">{song.collectionName}</p>
           <h1>{song.trackName}</h1>
-          <p>{song.artistName}</p>
+          <p className="artist__name">By {song.artistName}</p>
 
           {song.previewUrl && <audio controls src={song.previewUrl} />}
 
