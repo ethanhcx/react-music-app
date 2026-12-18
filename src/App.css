@@ -162,17 +162,23 @@ h2 {
 }
 
 .album-title:hover {
-  text-decoration: underline; 
+  text-decoration: underline;
 }
 
-/* .album-img {
-  transition: transform 180ms ease, box-shadow 180ms ease;
+.album-img {
+  display: block; /* lets transform work on the link */
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+  will-change: transform; /* hints to the browser that this will animate, for smoother movement */
 }
 
-.album-img:hover {
-  transform: scale(1.04);
-  box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
-} */
+.album-img:hover,
+.album-img:focus-visible {
+  transform: translateY(-8px); /* floats up 8px */
+  box-shadow: 0 14px 28px rgb(37 35 31 / 22%); /* the shadow grows, so it looks lifted */
+}
+
 .like-button {
   flex: 0 0 auto;
   border: 0;
@@ -244,7 +250,6 @@ h2 {
   gap: 8px;
 }
 
-
 .album-single {
   display: grid;
   grid-template-columns: minmax(220px, 340px) 1fr;
@@ -292,6 +297,7 @@ h2 {
 }
 
 .tracklist__item {
+  font-family: "Playfair Display", serif;
   display: flex;
   justify-content: space-between;
   padding: 0.5rem 0;
@@ -316,20 +322,23 @@ h2 {
   margin-top: 24px;
   padding: 8px 16px;
   border: 1px solid #d9d5cb;
-  border-radius: 999px;              /* pill shape */
+  border-radius: 999px; /* pill shape */
   color: #25231f;
   background: transparent;
   font-family: "DM Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  text-decoration: none;             /* removes the link underline */
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  text-decoration: none; /* removes the link underline */
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 .back-button:hover,
 .back-button:focus-visible {
-  color: #f4f1ea;                    /* your page background colour, so the text turns light */
+  color: #f4f1ea; /* your page background colour, so the text turns light */
   background: #a04f37;
   border-color: #a04f37;
 }
@@ -352,7 +361,7 @@ h2 {
 }
 
 .lyrics {
-  white-space: pre-line;   /* keeps the line breaks from the lyrics text */
+  white-space: pre-line; /* keeps the line breaks from the lyrics text */
   line-height: 1.7;
   max-width: 60ch;
 }
@@ -364,6 +373,10 @@ h2 {
 .artist__name {
   font-size: 30px;
   font-weight: 500;
+  font-family: "Playfair Display", serif;
+}
+
+.release__date {
   font-family: "Playfair Display", serif;
 }
 
@@ -385,4 +398,60 @@ h2 {
 
 .empty-state .back-button {
   margin-top: 16px;
+}
+
+.listen-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* shared styles for both buttons */
+.listen-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+/* lifts slightly on hover */
+.listen-button:hover,
+.listen-button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+/* pushes back down when clicked */
+.listen-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* each service's colour */
+.listen-button--spotify {
+  background-color: #1db954;
+}
+.listen-button--spotify:hover {
+  background-color: #1aa34a;
+}
+
+.listen-button--apple {
+  background-color: #fa243c;
+}
+.listen-button--apple:hover {
+  background-color: #e01f35;
 }
